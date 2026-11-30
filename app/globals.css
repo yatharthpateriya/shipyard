@@ -1,13 +1,11 @@
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #fbfaf7;
+  --foreground: #24231f;
+  --ink: #24231f;
+  --muted: #77746e;
+  --line: #e7e4dc;
+  --accent: #bd6347;
+  --font-serif: Georgia, "Times New Roman", serif;
 }
 
 html {
@@ -22,8 +20,6 @@ body {
 
 body {
   min-height: 100%;
-  display: flex;
-  flex-direction: column;
   color: var(--foreground);
   background: var(--background);
   font-family: Arial, Helvetica, sans-serif;
@@ -42,8 +38,7 @@ a {
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+::selection {
+  color: white;
+  background: var(--accent);
 }

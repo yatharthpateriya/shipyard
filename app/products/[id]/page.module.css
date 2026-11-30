@@ -1,0 +1,137 @@
+.page {
+  width: min(1120px, calc(100% - 48px));
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 38px 0 80px;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 36px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  transition: color 160ms ease;
+}
+
+.back:hover {
+  color: var(--foreground);
+}
+
+.product {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
+  align-items: center;
+  gap: clamp(36px, 8vw, 104px);
+}
+
+.art {
+  position: relative;
+  display: grid;
+  min-height: 560px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 5px;
+}
+
+.symbol {
+  display: grid;
+  width: min(55%, 300px);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 55%);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 22%);
+  font-size: clamp(5rem, 12vw, 9rem);
+  filter: saturate(0.75);
+}
+
+.artLabel {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  color: rgb(36 35 31 / 64%);
+  font-size: 0.63rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.details {
+  max-width: 430px;
+}
+
+.category {
+  margin-bottom: 18px;
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.7rem, 5vw, 4.5rem);
+  font-weight: 400;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+.price {
+  margin-top: 20px;
+  font-size: 1.05rem;
+}
+
+.rule {
+  height: 1px;
+  margin: 32px 0 24px;
+  background: var(--line);
+}
+
+.description {
+  font-family: var(--font-serif);
+  font-size: 1.22rem;
+  line-height: 1.65;
+}
+
+.note {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.7;
+}
+
+.continue {
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 42px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--ink);
+  font-size: 0.82rem;
+}
+
+@media (max-width: 760px) {
+  .page {
+    width: calc(100% - 36px);
+    padding-top: 24px;
+  }
+
+  .product {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .art {
+    min-height: min(110vw, 440px);
+  }
+
+  .details {
+    max-width: none;
+  }
+
+  .continue {
+    margin-top: 30px;
+  }
+}

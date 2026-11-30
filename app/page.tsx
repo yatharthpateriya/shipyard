@@ -1,69 +1,45 @@
-import Image from "next/image";
+import Link from "next/link";
+import ProductCard from "./components/ProductCard";
+import { products } from "./data/products";
 import styles from "./page.module.css";
 
 export default function Home() {
   return (
     <div className={styles.page}>
+      <header className={styles.header}>
+        <Link className={styles.brand} href="/" aria-label="Shipyard home">
+          shipyard<span>.</span>
+        </Link>
+        <p className={styles.headerNote}>Objects for everyday living</p>
+      </header>
+
       <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+        <p className={styles.eyebrow}>The good things collection</p>
+        <h1 className={styles.title}>A little more meaning in the everyday.</h1>
+        <p className={styles.intro}>
+          Thoughtfully chosen pieces for slower mornings, softer evenings, and
+          all the lovely little moments in between.
+        </p>
+
+        <section aria-labelledby="collection-title">
+          <div className={styles.sectionTop}>
+            <h2 className={styles.sectionTitle} id="collection-title">
+              Considered goods
+            </h2>
+            <p className={styles.count}>{products.length} pieces</p>
+          </div>
+          <div className={styles.grid}>
+            {products.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </section>
       </main>
+
+      <footer className={styles.footer}>
+        <span>shipyard. — made for keeping</span>
+        <span>Thoughtful things, thoughtfully found.</span>
+      </footer>
     </div>
   );
 }
